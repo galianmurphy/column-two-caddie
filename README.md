@@ -4,4 +4,4 @@
 
 # Column-Two Caddie
 
-`main.ts` writes numeric-aware TSV sort by column two. MIT.
+`main.ts` sorts TSV rows by column two, numeric-aware. MIT.

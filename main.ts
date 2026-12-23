@@ -1,6 +1,6 @@
-// Byte Golf: sort TSV rows from stdin by column two, numeric-aware.
-// Digit runs compare by value (leading zeros ignored, longer run wins
-// on a tie of value only after all else), other text lexicographically.
+// Byte Golf entry: sort TSV rows from stdin by column two,
+// numeric-aware. Digit runs compare by value (leading zeros ignored),
+// other text lexicographically; ties keep the original row order.
 import { readFileSync } from 'node:fs';
 
 const input = readFileSync(0, 'utf8');
@@ -27,11 +27,13 @@ function key(s: string): (string | number)[] {
   return parts;
 }
 
-const decorated = rows.map((row, idx) => ({
-  row,
-  idx,
-  k: key(row.split('\t')[1] ?? ''),
-}));
+// Extract just column two instead of splitting every field of the row.
+const decorated = rows.map((row, idx) => {
+  const first = row.indexOf('\t');
+  const rest = first < 0 ? '' : row.slice(first + 1);
+  const second = rest.indexOf('\t');
+  return { row, idx, k: key(second < 0 ? rest : rest.slice(0, second)) };
+});
 
 decorated.sort((a, b) => {
   const n = Math.min(a.k.length, b.k.length);
